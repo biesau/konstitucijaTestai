@@ -1,6 +1,15 @@
 window.TestEngine = (function() {
   let state = {};
 
+  function findArticle(articleNum) {
+    const num = parseInt(articleNum);
+    for (const s of CONSTITUTION.sections) {
+      const a = s.articles.find(a => a.number === num);
+      if (a) return { number: a.number, text: a.text, sectionTitle: s.titleRu };
+    }
+    return null;
+  }
+
   function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -224,8 +233,17 @@ window.TestEngine = (function() {
         html += `<div class="wrong-item">
           <div>${Translation.wrapWords(w.question.text)}</div>
           <div style="color:var(--danger);margin-top:4px;">Ваш ответ: ${w.userAnswer ? w.userAnswer + '. ' + (userOpt ? userOpt.text : '—') : 'нет ответа'}</div>
-          <div class="correct-answer">Правильно: ${w.question.answer}. ${correctOpt.text}</div>
-        </div>`;
+          <div class="correct-answer">Правильно: ${w.question.answer}. ${correctOpt.text}</div>`;
+        if (w.question.articleRef) {
+          const art = findArticle(w.question.articleRef);
+          if (art) {
+            html += `<div class="article-ref-block">
+              <div class="article-ref-header">${art.number} straipsnis <span style="color:var(--text-light);font-weight:400;">(${art.sectionTitle})</span></div>
+              <div class="article-ref-text">${Translation.wrapWords(art.text).replace(/\n/g, '<br>')}</div>
+            </div>`;
+          }
+        }
+        html += `</div>`;
       });
       html += `</div>`;
     }
