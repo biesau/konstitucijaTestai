@@ -130,7 +130,10 @@ window.TestEngine = (function() {
 
   function bindEvents() {
     document.querySelectorAll('.option-btn:not(.disabled)').forEach(btn => {
-      btn.addEventListener('click', () => selectAnswer(btn.dataset.letter));
+      btn.addEventListener('click', (e) => {
+        if (e.target.closest('.translatable')) return;
+        selectAnswer(btn.dataset.letter);
+      });
     });
     const prev = document.getElementById('btn-prev');
     const next = document.getElementById('btn-next');
