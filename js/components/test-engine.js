@@ -10,6 +10,14 @@ window.TestEngine = (function() {
     return null;
   }
 
+  function findSectionByArticle(articleNum) {
+    const num = parseInt(articleNum);
+    for (const s of CONSTITUTION.sections) {
+      if (s.articles.some(a => a.number === num)) return s.id;
+    }
+    return null;
+  }
+
   function shuffle(arr) {
     const a = [...arr];
     for (let i = a.length - 1; i > 0; i--) {
@@ -111,8 +119,13 @@ window.TestEngine = (function() {
     }
 
     html += `<div class="question-footer">`;
-    if (q.articleRef && state.constitutionRef) {
-      html += `<a href="#constitution/${state.constitutionRef}/${q.articleRef}" class="article-link">Открыть ст. ${q.articleRef}</a>`;
+    if (q.articleRef) {
+      const sectionId = findSectionByArticle(q.articleRef);
+      if (sectionId) {
+        html += `<a href="#constitution/${sectionId}/${q.articleRef}" class="article-link">Открыть ст. ${q.articleRef}</a>`;
+      } else {
+        html += `<span></span>`;
+      }
     } else {
       html += `<span></span>`;
     }
