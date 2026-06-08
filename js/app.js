@@ -1,5 +1,6 @@
 (function() {
   Translation.init();
+  document.getElementById('main').addEventListener('click', Translation.handleWordClick);
 
   function renderNav(active) {
     const nav = document.getElementById('nav-links');
@@ -143,6 +144,7 @@
   }
 
   function route() {
+    TestEngine.cleanup();
     const hash = location.hash || '#home';
     const parts = hash.slice(1).split('/');
 

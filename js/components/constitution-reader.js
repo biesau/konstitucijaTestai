@@ -66,8 +66,6 @@ window.ConstitutionReader = (function() {
       document.getElementById('c-sidebar').classList.toggle('open', sidebarOpen);
     });
 
-    main.addEventListener('click', Translation.handleWordClick);
-
     // Scroll to article if specified
     if (articleNum) {
       setTimeout(() => {

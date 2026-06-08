@@ -28,7 +28,8 @@ window.TestEngine = (function() {
   }
 
   function startTest(opts) {
-    let questions = opts.questions.map(q => ({...q, options: [...q.options]}));
+    cleanup();
+    let questions = opts.questions.map(q => ({...q, options: q.options.map(o => ({...o}))}));
     if (opts.shuffle) {
       questions = shuffle(questions);
       questions.forEach(q => {
@@ -171,8 +172,6 @@ window.TestEngine = (function() {
       });
     });
 
-    document.getElementById('main').addEventListener('click', Translation.handleWordClick);
-
     // Keyboard shortcuts
     document.onkeydown = function(e) {
       if (e.target.tagName === 'INPUT') return;
@@ -262,7 +261,6 @@ window.TestEngine = (function() {
     }
 
     main.innerHTML = html;
-    main.addEventListener('click', Translation.handleWordClick);
 
     document.getElementById('btn-retry')?.addEventListener('click', () => {
       location.hash = location.hash;
@@ -298,5 +296,13 @@ window.TestEngine = (function() {
     return shuffled;
   }
 
-  return { startTest, generateRandomTest, shuffle };
+  function cleanup() {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+    document.onkeydown = null;
+  }
+
+  return { startTest, generateRandomTest, shuffle, cleanup };
 })();
