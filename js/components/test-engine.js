@@ -286,8 +286,10 @@ window.TestEngine = (function() {
     const usedTexts = new Set();
     CHAPTER_TESTS.forEach(ch => {
       ch.questions.forEach(q => {
-        if (!usedTexts.has(q.text)) {
-          usedTexts.add(q.text);
+        // Same wording may appear with different answer options (different exam variants)
+        const key = q.text + '|' + q.options.map(o => o.text).join('|');
+        if (!usedTexts.has(key)) {
+          usedTexts.add(key);
           allQuestions.push({...q, _chapterRef: ch.constitutionRef});
         }
       });
